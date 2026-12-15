@@ -1,0 +1,11 @@
+child_table,child_column,parent_table,parent_column,relationship_status,notes
+core.benefits,job_id,core.postings,job_id,Known relationship,2550 orphan rows recorded
+core.company_industries,company_id,core.companies,company_id,Known relationship,
+core.company_specialities,company_id,core.companies,company_id,Known relationship,
+core.employee_counts,company_id,core.companies,company_id,Known relationship,
+core.job_industries,industry_id,core.industries,industry_id,Known relationship,
+core.job_industries,job_id,core.postings,job_id,Known relationship,5845 orphan rows recorded
+core.job_skills,job_id,core.postings,job_id,Known relationship,7990 orphan rows recorded
+core.job_skills,skill_abr,core.skills,skill_abr,Known relationship,
+core.salaries,job_id,core.postings,job_id,Known relationship,4712 orphan rows recorded
+core.postings,company_id,core.companies,company_id,No declared FK recorded,Matching audited separately (1717 missing and 1 unmatched non-null ID)

@@ -1,0 +1,6 @@
+streamlit==1.68.0
+pandas>=2.0
+plotly>=5.18
+SQLAlchemy>=2.0
+pyodbc>=5.0
+openpyxl>=3.1

@@ -1,0 +1,89 @@
+{
+  "project": {
+    "name": "LinkedIn Data Analytics",
+    "developer_signature": "D.A. HEMA",
+    "description": "Analysis of the job market, skills, companies and salaries using LinkedIn job postings data, with a relational database, analysis and interactive dashboards.",
+    "visual_identity": ["Dark Navy Background", "Crimson / Red Accents", "Professional Minimal Dashboard Style"]
+  },
+  "technologies": ["Microsoft SQL Server", "Python", "Pandas", "Streamlit", "SQL Views", "Data Cleaning", "Data Modeling", "Exploratory Data Analysis", "Business Intelligence"],
+  "database": {
+    "sql_server_instance": ".\\SQLEXPRESS",
+    "database": "LinkedInAnalyticsDB",
+    "odbc_driver": "ODBC Driver 17 for SQL Server",
+    "streamlit_version": "1.68.0"
+  },
+  "table_row_counts": {
+    "core.postings": 123849,
+    "core.companies": 24473,
+    "core.salaries": 36073,
+    "core.skills": 35,
+    "core.job_skills": 205778,
+    "core.industries": 422,
+    "core.job_industries": 158963,
+    "core.benefits": 65393,
+    "core.employee_counts": 35787
+  },
+  "kpis": {
+    "total_job_postings": 123849,
+    "distinct_company_ids_on_postings": 24474,
+    "matched_companies": 24473,
+    "total_views": 1785765,
+    "total_applications": 247005,
+    "application_to_view_rate_pct": 13.83,
+    "application_to_view_rate_formula": "SUM(applications) / SUM(views) * 100"
+  },
+  "company_matching_audit": {
+    "total_postings": 123849,
+    "missing_company_id": 1717,
+    "non_null_unmatched_company_ids": 1,
+    "matched_postings": 122131,
+    "distinct_non_null_company_ids": 24474,
+    "distinct_matched_companies": 24473
+  },
+  "orphan_records": {
+    "benefits": 2550,
+    "job_industries": 5845,
+    "job_skills": 7990,
+    "salaries": 4712,
+    "total": 21097
+  },
+  "duplicate_checks_no_duplicates_found_on": [
+    "postings.job_id",
+    "companies.company_id",
+    "salaries.salary_id",
+    "skills.skill_abr",
+    "job_skills(job_id, skill_abr)",
+    "job_industries(job_id, industry_id)"
+  ],
+  "salary_currency_period_distribution": {
+    "USD YEARLY": 20616,
+    "USD HOURLY": 14738,
+    "USD MONTHLY": 518,
+    "USD WEEKLY": 177,
+    "USD BIWEEKLY": 9,
+    "EUR YEARLY": 6,
+    "AUD YEARLY": 2,
+    "GBP HOURLY": 2,
+    "BBD YEARLY": 2,
+    "CAD YEARLY": 2,
+    "CAD HOURLY": 1
+  },
+  "date_coverage": {
+    "from": "2024-03-24 21:50:14",
+    "to": "2024-04-20 00:26:56",
+    "approx_days": 27
+  },
+  "data_provenance": {
+    "original_source": "TO BE CONFIRMED",
+    "publisher": "TO BE CONFIRMED",
+    "official_url": "TO BE CONFIRMED",
+    "download_date": "TO BE CONFIRMED",
+    "dataset_version": "TO BE CONFIRMED",
+    "license": "TO BE CONFIRMED"
+  },
+  "dashboards": ["Executive Overview", "Hiring & Companies", "Skills & Salary Intelligence", "Data Quality & Explorer"],
+  "notes": [
+    "All figures are the values recorded in the project brief and were not independently re-computed.",
+    "No declared FK from postings.company_id to companies.company_id was recorded; matching was audited separately."
+  ]
+}

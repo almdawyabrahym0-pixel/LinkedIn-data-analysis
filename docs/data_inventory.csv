@@ -1,0 +1,12 @@
+schema,table,recorded_rows,role,status
+core,postings,123849,Fact table (one row per job posting),Confirmed (recorded)
+core,companies,24473,Dimension (companies),Confirmed (recorded)
+core,salaries,36073,Salary records linked to postings,Confirmed (recorded)
+core,skills,35,Dimension (skills lookup),Confirmed (recorded)
+core,job_skills,205778,Bridge (postings to skills),Confirmed (recorded)
+core,industries,422,Dimension (industries lookup),Confirmed (recorded)
+core,job_industries,158963,Bridge (postings to industries),Confirmed (recorded)
+core,benefits,65393,Benefits linked to postings,Confirmed (recorded)
+core,employee_counts,35787,Employee counts linked to companies,Confirmed (recorded)
+core,company_industries,not recorded,Bridge (companies to industries),Row count TO BE CONFIRMED
+core,company_specialities,not recorded,Company specialities,Row count TO BE CONFIRMED

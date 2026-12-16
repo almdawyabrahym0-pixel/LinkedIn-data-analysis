@@ -23,6 +23,30 @@
   .src{font-size:14px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);
     padding-bottom:2px;white-space:nowrap}
   .src:hover{border-color:var(--accent)}
+  /* ---- brand header card -------------------------------------------------
+     Reusable: change the three custom properties on .brandhead (--brand,
+     --brand-soft, --brand-line), swap the SVG path and its viewBox, and the
+     same card works for any project. Nothing else depends on the brand. */
+  .brandhead{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:flex-start;
+    padding:20px 22px;border-radius:16px;
+    background:linear-gradient(135deg,var(--brand-soft) 0%,rgba(18,24,40,.94) 62%);
+    border:1px solid var(--brand-line)}
+  .brandmark{flex:none;display:flex;align-items:center;justify-content:center;
+    width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.38)}
+  .brandmark svg{fill:var(--brand);width:29px;height:29px}
+  .brandmark.wide{width:auto;padding:0 13px}
+  .brandmark.wide svg{width:auto;height:17px}
+  .brandcopy{flex:1 1 420px;min-width:0}
+  .brandhead h1{margin:0}
+  .brandhead .sub{margin:6px 0 0}
+  .brandhead .src{margin-left:auto;align-self:flex-start}
+  @media (max-width:560px){
+    .brandhead{padding:16px}
+    .brandmark{width:46px;height:46px;border-radius:12px}
+    .brandmark svg{width:25px;height:25px}
+    .brandmark.wide svg{height:15px}
+    .brandhead .src{margin-left:0}
+  }
   .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
     margin:22px 0 16px;padding:13px 16px;background:var(--card);
     border:1px solid var(--line);border-radius:14px}
@@ -76,13 +100,17 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="hrow">
-      <div>
+    <!-- brand header card: title, intro and the project mark -->
+    <section class="brandhead" style="--brand:#0A66C2;--brand-soft:rgba(10,102,194,.20);--brand-line:rgba(10,102,194,.55)">
+      <span class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </span>
+      <div class="brandcopy">
         <h1>LinkedIn Job Market</h1>
         <p class="sub">123,849 LinkedIn job postings listed between 24 March and 20 April 2024: which industries and employers hire, which skills keep appearing, what the pay looks like, and how much attention a posting gets before it converts into an application. Pick an industry, a work type, an experience level or a remote flag and every card below follows.</p>
       </div>
       <a class="src" href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis">Repository &rarr;</a>
-    </div>
+    </section>
     <div class="filters" id="filters">
       <div class="fgroup">
         <span class="flabel">Industry</span>

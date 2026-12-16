@@ -4,6 +4,8 @@ An analysis of 123,849 LinkedIn job postings from a 27-day window in spring 2024
 
 Built by Ibrahim Al-Maadawi (D.A. HEMA).
 
+**Live dashboard:** [almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis](https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/) - one static page over the full dataset, with filters for industry, work type, experience level and remote work.
+
 ## The question
 
 Job seekers, recruiters and analysts all need the same picture of a labour market: which industries and employers are hiring, which skills keep appearing, what the pay looks like, and how much attention a posting gets before it converts into an application. The raw data is spread over eleven tables, some of them without enforced relationships, and the salary columns mix currencies and pay periods. The project answers that question and documents where the data cannot answer it.
@@ -12,6 +14,10 @@ Job seekers, recruiters and analysts all need the same picture of a labour marke
 
 ```
 .
+├── index.html                               The live dashboard: one static page, aggregates embedded
+├── Scripts/
+│   ├── build_dashboard.py                   Rebuilds index.html from the full CSVs
+│   └── template.html                        Page template the build script fills in
 ├── notebooks/
 │   └── 01_data_quality_and_cleaning.ipynb   Audit and cleaning pass over all 11 tables
 ├── sql/
@@ -50,7 +56,7 @@ Job seekers, recruiters and analysts all need the same picture of a labour marke
     └── sample/                              500-row samples of postings and companies
 ```
 
-The full dataset is not in the repository. `data/README.md` explains what is missing and where to get it.
+The full dataset is not in the repository. `data/README.md` explains what is missing and where to get it, and `Scripts/build_dashboard.py` needs it on disk to regenerate the dashboard.
 
 ## The data
 
@@ -82,6 +88,8 @@ Every figure below is computed from the postings and lookup files in this reposi
 
 **Skills.** Information Technology appears on 26,137 postings, then Sales (22,475), Management (20,861), Manufacturing (18,185), Health Care Provider (17,369), Business Development (14,290) and Engineering (13,009).
 
+The industry and skill counts above are read from the raw bridge tables. 5,845 industry links and 7,990 skill links point at posting IDs that are not in the postings file (the same rows the model keeps in its exceptions layer), so a count that joins to postings is lower: the dashboard reads 17,762 postings for Hospitals and Health Care and 25,256 for Information Technology. Both bases are right for what they count, and the dashboard says which one it uses.
+
 **Shape of the postings.** 98,814 are full-time (79.8%), 12,117 contract, 9,696 part-time. 15,246 postings allow remote work, 12.3% of the total. Of the 94,440 postings that state an experience level, 41,489 are mid-senior, 36,708 entry level, 9,826 associate, 3,746 director.
 
 **Pay.** Only 36,073 postings (29.1%) carry a salary. Where they do, the unit varies: 20,628 yearly, 14,741 hourly, 518 monthly, 177 weekly and 9 biweekly, and 36,058 of the 36,073 are in USD. Comparing raw amounts across those units is meaningless, so the project documents the mix instead of averaging it. Inside the separate salaries table, the USD yearly records that carry a median value (1,601 of them) have a median of 72,800 and an interquartile range of 52,900 to 110,000, and the 4,993 USD hourly records have a median of 20.74 per hour.
@@ -97,6 +105,14 @@ source CSVs  ->  raw_load  ->  staging  ->  core (+ exceptions)  ->  analytics v
 The notebook does the audit first: missing values, duplicates, primary and composite keys, every declared relationship, orphan counts, date logic, salary ranges, URL quality, text quality. It exports the cleaned tables to `SQL_Server_Export/`, and the SQL scripts load those into SQL Server, cast types, keep the orphan rows in an exceptions layer, build the core tables with keys, and expose the KPIs as views. `sql/15_final_validation.sql` reconciles staging against core and core plus exceptions, so the model is checked rather than assumed.
 
 ## Running it
+
+The dashboard needs nothing but Python and pandas:
+
+```
+python Scripts/build_dashboard.py --data /path/to/csvs
+```
+
+`--data` points at a folder holding `postings.csv` with the `jobs/`, `mappings/` and `companies/` folders next to it. The script writes `index.html`.
 
 Prerequisites: Microsoft SQL Server (the scripts are written for the `.\SQLEXPRESS` instance), ODBC Driver 17 for SQL Server, and Python 3.10 or newer.
 

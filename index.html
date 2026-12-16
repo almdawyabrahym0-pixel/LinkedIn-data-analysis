@@ -9,6 +9,8 @@
   :root{
     --bg:#0a0d14; --card:#121828; --line:#1f2839; --text:#e9edf5; --muted:#98a2b6;
     --accent:#e11d48; --bar:#33415c; --bar2:#5c6b85;
+    --brand:#0A66C2; --brand-soft:rgba(10,102,194,.20); --brand-line:rgba(10,102,194,.55);
+    --brand-edge:rgba(10,102,194,.22); --brand-rule:rgba(10,102,194,.55); --brand-edge-hover:rgba(10,102,194,.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -23,6 +25,15 @@
   .src{font-size:14px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);
     padding-bottom:2px;white-space:nowrap}
   .src:hover{border-color:var(--accent)}
+  /* ---- brand on the cards ------------------------------------------------
+     The project mark sits in every card header and in every KPI card, drawn
+     from one <symbol> sprite per page, and the brand colour runs as a hairline
+     on the cards. Data marks keep the site accent so the numbers stay legible. */
+  .card,.kpi{border-color:var(--brand-edge);border-top:2px solid var(--brand-rule)}
+  .card:hover,.kpi:hover{border-color:var(--brand-edge-hover)}
+  .mark{width:13px;height:13px;flex:none;fill:var(--brand);opacity:.8}
+  .card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
   /* ---- brand header card -------------------------------------------------
      Reusable: change the three custom properties on .brandhead (--brand,
      --brand-soft, --brand-line), swap the SVG path and its viewBox, and the
@@ -98,10 +109,11 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brandmark" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol></svg>
 <div class="wrap">
   <header>
     <!-- brand header card: title, intro and the project mark -->
-    <section class="brandhead" style="--brand:#0A66C2;--brand-soft:rgba(10,102,194,.20);--brand-line:rgba(10,102,194,.55)">
+    <section class="brandhead">
       <span class="brandmark" aria-hidden="true">
         <svg viewBox="0 0 24 24" role="img"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       </span>
@@ -135,55 +147,55 @@
 
   <div class="grid">
     <div class="card span2">
-      <h2>Postings by listing date</h2>
+      <h2>Postings by listing date<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nTime"></p>
       <div class="chart" id="cTime" style="height:300px"></div>
     </div>
 
     <div class="card">
-      <h2>Postings by industry</h2>
+      <h2>Postings by industry<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nInd"></p>
       <div class="chart" id="cInd"></div>
     </div>
 
     <div class="card">
-      <h2>Top employers</h2>
+      <h2>Top employers<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nEmp"></p>
       <div class="scroll"><table id="tEmp"></table></div>
     </div>
 
     <div class="card">
-      <h2>Skills in demand</h2>
+      <h2>Skills in demand<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nSkill"></p>
       <div class="chart" id="cSkill"></div>
     </div>
 
     <div class="card">
-      <h2>Pay period mix</h2>
+      <h2>Pay period mix<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nPay"></p>
       <div class="chart" id="cPay"></div>
     </div>
 
     <div class="card">
-      <h2>Remote</h2>
+      <h2>Remote<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nRem"></p>
       <div class="chart" id="cRem"></div>
     </div>
 
     <div class="card">
-      <h2>Experience level</h2>
+      <h2>Experience level<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nExp"></p>
       <div class="chart" id="cExp"></div>
     </div>
 
     <div class="card">
-      <h2>Benefits offered</h2>
+      <h2>Benefits offered<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nBen"></p>
       <div class="chart" id="cBen"></div>
     </div>
 
     <div class="card span2">
-      <h2>Applications per view, by industry</h2>
+      <h2>Applications per view, by industry<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="nRate"></p>
       <div class="chart" id="cRate" style="height:320px"></div>
     </div>
@@ -206,6 +218,7 @@
   const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
   const CFG = {responsive:true, displayModeBar:false};
   const S = {ind:-1, wt:-1, exp:-1, rem:-1};
+  const MARK = '<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg>';
 
   function nf(x){ return (x==null||isNaN(x)) ? '\u2014' : Math.round(x).toLocaleString('en-US'); }
   function pct(x,d){ if(x==null||isNaN(x)) return '\u2014'; const p=Math.pow(10,d||1); return (Math.round(x*p)/p).toFixed(d||1)+'%'; }
@@ -284,7 +297,7 @@
 
   function kpis(list){
     document.getElementById('kpis').innerHTML = list.map(function(k){
-      return '<div class="kpi"><div class="k">'+k[0]+'</div><div class="v'+(k[3]?' txt':'')+'">'+k[1]+'</div><div class="s">'+(k[2]||'')+'</div></div>';
+      return '<div class="kpi"><div class="krow"><div class="k">'+k[0]+'</div>'+MARK+'</div><div class="v'+(k[3]?' txt':'')+'">'+k[1]+'</div><div class="s">'+(k[2]||'')+'</div></div>';
     }).join('');
   }
 

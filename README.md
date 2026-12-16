@@ -80,21 +80,19 @@ The postings file covers 2024-03-24 21:50 to 2024-04-20 00:26, about 27 days.
 
 ## What the numbers say
 
-Every figure below is computed from the postings and lookup files in this repository.
+Every figure below is computed from the postings and lookup files in this repository, and every count is a count of postings: the industry and skill numbers join the bridge tables to `postings.csv`, so 5,845 industry links and 7,990 skill links that point at posting IDs outside the postings file (the same rows the model keeps in its exceptions layer) are not counted.
 
 **Volume and conversion.** 123,849 postings collected 1,785,765 views and 247,005 applications, an application-to-view rate of 13.83% (sum of applications divided by sum of views, not an average of per-posting rates). The postings name 24,474 distinct company IDs, and 24,473 of them match a row in the companies table.
 
-**Where the jobs are.** Hospitals and Health Care is the largest industry on postings (18,326), ahead of Retail (11,033), IT Services and IT Consulting (10,396), Staffing and Recruiting (9,005) and Financial Services (8,535). The employers posting most are Liberty Healthcare and Rehabilitation Services (1,108), The Job Network (1,003), J. Galt (604), TEKsystems (529) and Lowe's Companies (527). 21,635 of the 24,473 companies are in the United States.
+**Where the jobs are.** Hospitals and Health Care is the largest industry on postings (17,762), ahead of Retail (10,731), IT Services and IT Consulting (10,039), Staffing and Recruiting (8,261) and Financial Services (7,964). The employers posting most are Liberty Healthcare and Rehabilitation Services (1,108), The Job Network (1,003), J. Galt (604), TEKsystems (529) and Lowe's Companies (527). 21,635 of the 24,473 companies are in the United States.
 
-**Skills.** Information Technology appears on 26,137 postings, then Sales (22,475), Management (20,861), Manufacturing (18,185), Health Care Provider (17,369), Business Development (14,290) and Engineering (13,009).
-
-The industry and skill counts above are read from the raw bridge tables. 5,845 industry links and 7,990 skill links point at posting IDs that are not in the postings file (the same rows the model keeps in its exceptions layer), so a count that joins to postings is lower: the dashboard reads 17,762 postings for Hospitals and Health Care and 25,256 for Information Technology. Both bases are right for what they count, and the dashboard says which one it uses.
+**Skills.** Information Technology appears on 25,256 postings, then Sales (21,193), Management (20,385), Manufacturing (17,728), Health Care Provider (16,675), Business Development (13,304) and Engineering (12,530).
 
 **Shape of the postings.** 98,814 are full-time (79.8%), 12,117 contract, 9,696 part-time. 15,246 postings allow remote work, 12.3% of the total. Of the 94,440 postings that state an experience level, 41,489 are mid-senior, 36,708 entry level, 9,826 associate, 3,746 director.
 
 **Pay.** Only 36,073 postings (29.1%) carry a salary. Where they do, the unit varies: 20,628 yearly, 14,741 hourly, 518 monthly, 177 weekly and 9 biweekly, and 36,058 of the 36,073 are in USD. Comparing raw amounts across those units is meaningless, so the project documents the mix instead of averaging it. Inside the separate salaries table, the USD yearly records that carry a median value (1,601 of them) have a median of 72,800 and an interquartile range of 52,900 to 110,000, and the 4,993 USD hourly records have a median of 20.74 per hour.
 
-**Benefits.** 401(k) is attached to 24,231 postings, medical insurance to 9,873, vision insurance to 9,309, disability insurance to 7,930 and dental insurance to 6,868.
+**Benefits.** 401(k) is attached to 23,109 postings, medical insurance to 9,560, vision insurance to 9,004, disability insurance to 7,631 and dental insurance to 6,654.
 
 ## How the pipeline works
 

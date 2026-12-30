@@ -1,0 +1,23 @@
+name: Repository checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: python scripts/check_repo.py
+# This workflow is ready but not active: the repository token used to build the
+# documentation does not carry the `workflow` scope, and GitHub refuses to create
+# files under .github/workflows without it. To turn it on, move this file to
+# .github/workflows/checks.yml with a token that has the workflow scope, or create
+# the workflow in the GitHub web UI and paste these steps.

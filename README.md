@@ -143,3 +143,40 @@ The portal connects with a Windows trusted connection to `.\SQLEXPRESS` and `Lin
 ## Credits
 
 Analysis, SQL, notebook and portal by Ibrahim Al-Maadawi, signed D.A. HEMA.
+
+## Architecture
+
+<p align="center">
+  <img src="docs/ARCHITECTURE.svg" alt="LinkedIn job market architecture: eleven source CSVs, audit notebook, SQL Server raw and staging, core model with exceptions, eleven views, portal and static page" width="100%" />
+</p>
+
+The notebook audits the eleven files before anything is built: missing values, duplicates, primary and composite keys, every declared relationship, orphan counts, date logic and salary ranges. The SQL scripts then load, cast, key and expose the model, and the portal reads views rather than raw tables.
+
+## Dashboard
+
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/"><img src="Dashboard/Screens/web_overview.png" alt="LinkedIn job market dashboard, live page: postings, views, applications and postings by listing date" width="100%" /></a>
+</p>
+<p align="center">
+  <img src="Dashboard/Screens/web_detail.png" alt="LinkedIn job market dashboard, live page: postings by industry, top employers, skills in demand, pay period mix" width="100%" />
+</p>
+<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+
+## Running it from zero
+
+```bash
+pip install pandas jupyter
+jupyter notebook notebooks/01_data_quality_and_cleaning.ipynb
+python Scripts/build_dashboard.py --data data
+```
+
+The full walkthrough, including the data step and the SQL Server load, is in
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+## Documentation
+
+- [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
+- [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
+
+

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="444" viewBox="0 0 1200 444" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="LinkedIn job market architecture: eleven source CSVs, audit notebook, SQL Server raw and staging, core model with exceptions, eleven views, portal and static page">
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A97AB"/></marker>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A66C2"/><stop offset="1" stop-color="#0A66C2" stop-opacity="0.55"/></linearGradient>
+</defs>
+<rect width="1200" height="444" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="6" fill="url(#bar)"/>
+<text x="22" y="46" font-size="21" font-weight="700" fill="#0F172A">LinkedIn Job Market Analysis</text>
+<text x="22" y="72" font-size="13.5" fill="#5A6779">Eleven CSVs, an audit notebook, a SQL Server model with an exceptions layer, and a portal</text>
+<rect x="22.0" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="22.0" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="46.0" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="46.0" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">1</text>
+<text x="66.0" y="141" font-size="15" font-weight="700" fill="#0F172A">Source</text>
+<text x="37.0" y="174" font-size="12.5" fill="#4A5568">11 CSVs, 123,849</text>
+<text x="37.0" y="193" font-size="12.5" fill="#4A5568">postings, 27-day</text>
+<text x="37.0" y="212" font-size="12.5" fill="#4A5568">window in 2024</text>
+<line x1="200.7" y1="179.0" x2="212.7" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="218.7" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="218.7" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="242.7" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="242.7" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">2</text>
+<text x="262.7" y="141" font-size="15" font-weight="700" fill="#0F172A">Audit</text>
+<text x="233.7" y="174" font-size="12.5" fill="#4A5568">notebook: missing,</text>
+<text x="233.7" y="193" font-size="9.8" fill="#4A5568">duplicates, keys, orphans,</text>
+<text x="233.7" y="212" font-size="12.5" fill="#4A5568">dates, salary ranges</text>
+<line x1="397.3" y1="179.0" x2="409.3" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="415.3" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="415.3" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="439.3" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="439.3" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">3</text>
+<text x="459.3" y="141" font-size="15" font-weight="700" fill="#0F172A">Load + stage</text>
+<text x="430.3" y="174" font-size="12.5" fill="#4A5568">SQL Server raw_load,</text>
+<text x="430.3" y="193" font-size="12.5" fill="#4A5568">then staging: casts</text>
+<text x="430.3" y="212" font-size="12.5" fill="#4A5568">and date logic</text>
+<line x1="594.0" y1="179.0" x2="606.0" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="612.0" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="612.0" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="636.0" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="636.0" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">4</text>
+<text x="656.0" y="141" font-size="15" font-weight="700" fill="#0F172A">Model</text>
+<text x="627.0" y="174" font-size="11.6" fill="#4A5568">core tables with keys,</text>
+<text x="627.0" y="193" font-size="12.5" fill="#4A5568">orphans kept in an</text>
+<text x="627.0" y="212" font-size="12.5" fill="#4A5568">exceptions layer</text>
+<line x1="790.7" y1="179.0" x2="802.7" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="808.7" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="808.7" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="832.7" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="832.7" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">5</text>
+<text x="852.7" y="141" font-size="15" font-weight="700" fill="#0F172A">Analyse</text>
+<text x="823.7" y="174" font-size="12.5" fill="#4A5568">11 analytics views:</text>
+<text x="823.7" y="193" font-size="10.6" fill="#4A5568">KPIs, skills, geography,</text>
+<text x="823.7" y="212" font-size="12.5" fill="#4A5568">salary, trends</text>
+<line x1="987.3" y1="179.0" x2="999.3" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="1005.3" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="1005.3" y="104" width="172.7" height="5" rx="2.5" fill="#0A66C2" opacity="0.9"/>
+<circle cx="1029.3" cy="136" r="12" fill="#0A66C2" opacity="0.14"/>
+<text x="1029.3" y="141" font-size="12.5" font-weight="700" fill="#0A66C2" text-anchor="middle">6</text>
+<text x="1049.3" y="141" font-size="15" font-weight="700" fill="#0F172A">Serve</text>
+<text x="1020.3" y="174" font-size="12.5" fill="#4A5568">Streamlit portal, 18</text>
+<text x="1020.3" y="193" font-size="11.6" fill="#4A5568">pages, plus one static</text>
+<text x="1020.3" y="212" font-size="12.5" fill="#4A5568">page on GitHub Pages</text>
+<rect x="22" y="288" width="1156" height="96" rx="12" fill="#FBFCFE" stroke="#C7D2E0" stroke-dasharray="5 4"/>
+<text x="40" y="314" font-size="13" font-weight="700" fill="#0F172A">Quality gate</text>
+<text x="40" y="336" font-size="12.5" fill="#4A5568">Duplicate checks pass on six keys; 21,097 orphan rows are kept in an exceptions layer instead of being deleted;</text>
+<text x="40" y="353" font-size="12.5" fill="#4A5568">`sql/15_final_validation.sql` reconciles staging against core plus exceptions, so the model is checked rather than</text>
+<text x="40" y="370" font-size="12.5" fill="#4A5568">assumed.</text>
+<text x="22" y="428" font-size="11.5" fill="#7A8699">Built by Ibrahim Al-Maadawi (D.A. HEMA) · diagram checked 30 December 2026</text>
+</svg>

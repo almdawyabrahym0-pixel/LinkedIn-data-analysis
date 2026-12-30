@@ -205,11 +205,11 @@ The full walkthrough, including the data step and the SQL Server load, is in
 
 Analysis, SQL, notebook and portal by Ibrahim Al-Maadawi, signed D.A. HEMA.
 
+Run `python scripts/check_repo.py` to re-check the data and the documentation contract; the same script is
+ready as a GitHub Actions job in `scripts/ci/checks.yml`.
+
 <p align="center">
   <a href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
   <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-121828?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
   <a href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
 </p>
-
-Run `python scripts/check_repo.py` to re-check the data and the documentation contract; the same script is
-ready as a GitHub Actions job in `scripts/ci/checks.yml`.

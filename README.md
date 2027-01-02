@@ -1,155 +1,147 @@
-# LinkedIn Job Market Analysis
+<div align="center">
+  <img src="assets/hero.svg" alt="LinkedIn Job Market Analysis: 123,849 job postings, 24,473 companies, 13.8 percent apply to view rate, from a 27-day window in spring 2024" width="100%" />
+</div>
 
-An analysis of 123,849 LinkedIn job postings from a 27-day window in spring 2024. The project audits and cleans the raw files in Python, builds a relational model in SQL Server in layers (raw load, staging, core, analytics views, exceptions), and puts a Streamlit BI portal with four dashboards on top of it.
+<div align="center">
 
-Built by Ibrahim Al-Maadawi (D.A. HEMA).
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-2.0%2B-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-T--SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-portal-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge)
 
-**Live dashboard:** [almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis](https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/) - one static page over the full dataset, with filters for industry, work type, experience level and remote work.
+![Postings](https://img.shields.io/badge/postings-123%2C849-ff3b5c?style=for-the-badge)
+![Companies](https://img.shields.io/badge/companies-24%2C473-ff3b5c?style=for-the-badge)
+![Window](https://img.shields.io/badge/window-27_days-ff3b5c?style=for-the-badge)
+![Tables](https://img.shields.io/badge/source_tables-11-ff3b5c?style=for-the-badge)
 
-## The business problem
+</div>
 
-Job seekers, recruiters and analysts all need the same picture of a labour market: which industries and employers are hiring, which skills keep appearing, what the pay looks like, and how much attention a posting gets before it converts into an application. The raw data is spread over eleven tables, some of them without enforced relationships, and the salary columns mix currencies and pay periods. The project answers that question and documents where the data cannot answer it.
+<p align="center">
+  123,849 LinkedIn job postings from a 27-day window in spring 2024, audited in Python, modelled in SQL Server
+  in layers, and shipped as a Streamlit portal with four dashboards. Every number below comes from the data files
+  or from the aggregate the dashboard is built on.
+</p>
 
-## Data source, date and licence
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/"><b>Live dashboard</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/DATA_SOURCE.md">Data source</a>
+  &nbsp;·&nbsp;
+  <a href="docs/DATA_QUALITY_CHECKS.md">Data quality checks</a>
+  &nbsp;·&nbsp;
+  <a href="docs/LIMITATIONS.md">Limitations</a>
+  &nbsp;·&nbsp;
+  <a href="docs/RUNBOOK.md">Runbook</a>
+</p>
+
+## Contents
 
 | | |
 |---|---|
-| Dataset | LinkedIn job postings, 11 CSV tables |
-| Publisher | Not confirmed. `docs/DATA_PROVENANCE.md` marks source, publisher, download date, version and licence as TO BE CONFIRMED |
-| Link | None recorded in the repository |
-| Licence | Not recorded |
-| Period | Postings listed from 2024-03-24 21:50 to 2024-04-20 00:26, about 27 days |
-| Size | 123,849 postings, 24,473 companies, 213,768 skill links, 11 tables |
-| Grain | One row per posting, company, industry link, speciality link, employee count, salary, benefit and skill link |
-| Provenance status | Not recorded. A public Kaggle dataset of the same name holds a comparable 123,849-posting file, but the repository does not name it, so it is not claimed here |
+| [The numbers at a glance](#the-numbers-at-a-glance) | The whole dataset in one table |
+| [What the data says](#what-the-data-says) | Seven findings, each with a chart |
+| [The dashboard](#the-dashboard) | Live page and the Streamlit portal |
+| [How it works](#how-it-works) | Pipeline, model layers, files, quickstart |
+| [Data quality](#data-quality) | What is broken in the raw files |
+| [What this does not claim](#what-this-does-not-claim) | Snapshot limits and provenance |
 
-**Why this matters:** the numbers in the dashboard describe a 27-day snapshot of one posting feed. They are not the job market, and they are not a year.
+## The numbers at a glance
 
-The full record, including what is and is not in the repository, is in [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md).
+| Metric | Value |
+|---|---|
+| Job postings | **123,849** |
+| Companies | 24,473 matched of 24,474 distinct company IDs |
+| Views recorded | 1,785,765 (14.4 per posting) |
+| Applications recorded | 247,005 (2.0 per posting) |
+| Apply-to-view rate | **13.83%** (sum of applications / sum of views) |
+| Window | 2024-03-24 21:50 to 2024-04-20 00:26, about 27 days, postings on 13 of those days |
+| Source tables | 11 CSVs, 24,473 companies, 213,768 skill links, 40,785 salary rows |
+| Postings with pay listed | 36,073 (**29.1%**) |
+| Companies in the United States | 21,635 of 24,473 |
+| Orphan rows kept in the exceptions layer | 21,097 |
 
-| Table | Records | Notes |
-|---|---:|---|
-| postings | 123,849 | One row per posting, 31 columns |
-| companies | 24,473 | Company profile, size, location |
-| company_industries | 24,375 | Company to industry bridge |
-| company_specialities | 169,387 | Company to speciality bridge |
-| employee_counts | 35,787 | Employee and follower counts per company |
-| salaries | 40,785 | Pay ranges per posting |
-| benefits | 67,943 | Benefit type per posting |
-| job_skills | 213,768 | Posting to skill bridge |
-| job_industries | 164,808 | Posting to industry bridge |
-| skills | 35 | Skill lookup |
-| industries | 422 | Industry lookup |
+> A posting is one row in `postings.csv`. A posting can carry several industry tags and several skills, so industry and skill counts are counts of tagged postings and add up to more than 123,849.
 
-Counts above were read from the source files with Pandas. The core model drops rows that fail a relationship check instead of deleting them: 4,712 salary rows, 7,990 job_skills rows, 5,845 job_industries rows and 2,550 benefits rows (21,097 in total) sit in the exceptions layer, which is why the core tables record 36,073 salaries, 205,778 job_skills, 158,963 job_industries and 65,393 benefits.
+## What the data says
 
-The postings file covers 2024-03-24 21:50 to 2024-04-20 00:26, about 27 days.
-
-## Structure and how to run
+### 1. Four in five postings are full-time
 
 <p align="center">
-  <img src="docs/ARCHITECTURE.svg" alt="LinkedIn job market architecture: eleven source CSVs, audit notebook, SQL Server raw and staging, core model with exceptions, eleven views, portal and static page" width="100%" />
+  <img src="assets/work-type.png" alt="Bar chart of postings by work type: full-time 98,814, contract 12,117, part-time 9,696, temporary 1,190, internship 983, volunteer 562, other 487" width="100%" />
 </p>
 
-The notebook audits the eleven files before anything is built: missing values, duplicates, primary and composite keys, every declared relationship, orphan counts, date logic and salary ranges. The SQL scripts then load, cast, key and expose the model, and the portal reads views rather than raw tables.
-```
-.
-├── index.html                               The live dashboard: one static page, aggregates embedded
-├── Scripts/
-│   ├── build_dashboard.py                   Rebuilds index.html from the full CSVs
-│   └── template.html                        Page template the build script fills in
-├── notebooks/
-│   └── 01_data_quality_and_cleaning.ipynb   Audit and cleaning pass over all 11 tables
-├── sql/
-│   ├── 01_database_setup.sql                Database, raw_load schema
-│   ├── 02_raw_import.sql                    BULK INSERT of the exported CSVs
-│   ├── 03_staging_cleaning.sql              Type casting, negative values, date logic
-│   ├── 04_core_design.sql                   Normalised core tables, keys, exceptions
-│   ├── 05_analytics_views.sql               Business-ready views
-│   ├── 06_data_quality_validation.sql       Reconciliation and quality checks
-│   ├── 07_business_analysis_kpis.sql        Executive KPIs, trends, work type, seniority
-│   ├── 08_advanced_insights_anomaly_detection.sql
-│   ├── 09_skills_demand_analysis.sql
-│   ├── 10_geographic_market_analysis.sql
-│   ├── 11_salary_compensation_analysis.sql
-│   ├── 12_company_industry_deep_dive.sql
-│   ├── 13_job_market_trends.sql
-│   ├── 14_executive_insights.sql
-│   └── 15_final_validation.sql              End to end reconciliation of the model
-├── app/
-│   ├── app.py                               Streamlit portal (18 pages, four of them KPI dashboards)
-│   ├── requirements.txt
-│   ├── launch.bat                           Windows one-click start
-│   └── README.md
-├── docs/                                    Written documentation package
-│   ├── DATA_MODEL.md  DATA_DICTIONARY.md  DATA_PIPELINE.md  DATA_PROVENANCE.md
-│   ├── DATA_QUALITY.md  KPI_CATALOG.md  DASHBOARDS.md  METHODOLOGY.md  LIMITATIONS.md
-│   ├── KPI_Catalog.docx
-│   ├── project_facts.json  data_inventory.csv  relationships.csv
-│   └── notion/NOTION_WORKSPACE.md
-├── outputs/
-│   ├── Data_Quality_Investigation.xlsx      Relationship, key and quality findings
-│   ├── Salary_Integration_Analysis.xlsx     Postings to salaries join analysis
-│   └── Employee_Trend_Investigation.xlsx    Duplicate and trend review on employee counts
-└── data/
-    ├── mappings/                            skills.csv, industries.csv (complete lookups)
-    └── sample/                              500-row samples of postings and companies
-```
+Full-time is 98,814 postings (79.8%). Contract work is the second-largest category at 12,117 (9.8%), ahead of part-time at 9,696 (7.8%). Temporary, internship and volunteer work together are 2,735 postings, 2.2% of the feed.
 
-The full dataset is not in the repository. `data/README.md` explains what is missing and where to get it, and `Scripts/build_dashboard.py` needs it on disk to regenerate the dashboard.
-```
-source CSVs  ->  raw_load  ->  staging  ->  core (+ exceptions)  ->  analytics views  ->  Streamlit portal
-```
+### 2. Mid-senior and entry level dominate, and a quarter of postings state no level
 
-The notebook does the audit first: missing values, duplicates, primary and composite keys, every declared relationship, orphan counts, date logic, salary ranges, URL quality, text quality. It exports the cleaned tables to `SQL_Server_Export/`, and the SQL scripts load those into SQL Server, cast types, keep the orphan rows in an exceptions layer, build the core tables with keys, and expose the KPIs as views. `sql/15_final_validation.sql` reconciles staging against core and core plus exceptions, so the model is checked rather than assumed.
+<p align="center">
+  <img src="assets/experience-level.png" alt="Bar chart of postings by experience level: mid-senior 41,489, entry level 36,708, not stated 29,409, associate 9,826, director 3,746, internship 1,449, executive 1,222" width="100%" />
+</p>
 
-```bash
-pip install pandas jupyter
-jupyter notebook notebooks/01_data_quality_and_cleaning.ipynb
-python Scripts/build_dashboard.py --data data
-```
+Of the 94,440 postings that state a level, 41,489 are mid-senior (43.9% of those that state one) and 36,708 are entry level. The other 29,409 postings, 23.7% of the feed, carry no level at all, which is a filter to watch before quoting any seniority split.
 
-The full walkthrough, including the data step and any SQL load, is in [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+### 3. Remote work is stated on 12.3% of postings, and the rest say nothing
 
-## Data quality tests
+<p align="center">
+  <img src="assets/remote-split.png" alt="Donut chart of remote work as stated on the posting: remote allowed 15,246 postings, not stated 108,603" width="100%" />
+</p>
 
-Run of record: the full tables are not in the repository, so this log records the checks defined in the project and, where the 500-row samples allow it, a fresh run against the files that are here (30 December 2026).
+15,246 postings allow remote work. The remaining 108,603 do not say they are on-site, they say nothing: the feed has no remote flag on them. Any claim about how much of this market is on-site would be a claim the data cannot support.
 
-- **Duplicate keys** - postings.job_id, companies.company_id, salaries.salary_id, skills.skill_abr, job_skills(job_id, skill_abr), job_industries(job_id, industry_id): pass on all six keys
-- **Orphan rows** - benefits, job_industries, job_skills and salaries that point at a posting ID outside postings: 21,097 rows kept in the exceptions layer
-- **Postings without a company** - postings.company_id null or unmatched: 1,717 null plus 1 unmatched
-- **Salary unit mix** - currencies and pay periods inside the salaries table: 5 units and several currencies, described not averaged
-- **Reconciliation** - staging against core plus exceptions: `sql/15_final_validation.sql` reconciles both sides
-- **Sample file, rows** - shape of the samples that ship with the repository: 500 postings, 500 companies, 0 duplicate rows
-- **Sample file, missing values** - missing cells in the postings sample: 5,750 cells: med_salary 478, max_salary 310, pay_period 288, company_name 59, company_id 58, views 13
-- **Sample file, companies** - missing cells in the companies sample: 1 cell: zip_code
+### 4. Health care posts the most jobs
 
-Every check, with the method and what it does not cover, is in [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md).
+<p align="center">
+  <img src="assets/industry-demand.png" alt="Bar chart of postings tagged with each industry, top 10: hospitals and health care 17,762, retail 10,731, IT services 10,039, staffing 8,261, financial services 7,964" width="100%" />
+</p>
 
-## Results and limits
+| Industry | Tagged postings | Share of tags | Views | Applications |
+|---|---:|---:|---:|---:|
+| Hospitals and Health Care | 17,762 | 11.2% | 147,435 | 15,565 |
+| Retail | 10,731 | 6.8% | 84,934 | 6,806 |
+| IT Services and IT Consulting | 10,039 | 6.3% | 225,063 | 44,328 |
+| Staffing and Recruiting | 8,261 | 5.2% | 93,780 | 12,585 |
+| Financial Services | 7,964 | 5.0% | 134,465 | 20,052 |
+| Software Development | 4,852 | 3.1% | 149,038 | 26,230 |
 
-Every figure below is computed from the postings and lookup files in this repository, and every count is a count of postings: the industry and skill numbers join the bridge tables to `postings.csv`, so 5,845 industry links and 7,990 skill links that point at posting IDs outside the postings file (the same rows the model keeps in its exceptions layer) are not counted.
+387 industries appear on the postings and the top ten hold 45.2% of all industry tags. Health care is the largest single source of postings in the feed.
 
-**Volume and conversion.** 123,849 postings collected 1,785,765 views and 247,005 applications, an application-to-view rate of 13.83% (sum of applications divided by sum of views, not an average of per-posting rates). The postings name 24,474 distinct company IDs, and 24,473 of them match a row in the companies table.
+### 5. The most advertised industry converts the worst
 
-**Where the jobs are.** Hospitals and Health Care is the largest industry on postings (17,762), ahead of Retail (10,731), IT Services and IT Consulting (10,039), Staffing and Recruiting (8,261) and Financial Services (7,964). The employers posting most are Liberty Healthcare and Rehabilitation Services (1,108), The Job Network (1,003), J. Galt (604), TEKsystems (529) and Lowe's Companies (527). 21,635 of the 24,473 companies are in the United States.
+<p align="center">
+  <img src="assets/industry-conversion.png" alt="Bar chart of applications per posting by industry: software development 5.41, IT services 4.42, banking 2.91, financial services 2.52, insurance 2.27, manufacturing 1.57, staffing 1.52, hospitals 0.88, construction 0.84, retail 0.63" width="100%" />
+</p>
 
-**Skills.** Information Technology appears on 25,256 postings, then Sales (21,193), Management (20,385), Manufacturing (17,728), Health Care Provider (16,675), Business Development (13,304) and Engineering (12,530).
+Software Development draws 5.41 applications per posting and IT Services 4.42, against 0.88 for Hospitals and Health Care and 0.63 for Retail. Health care has 3.7 times the postings of software development but 1.7 times fewer applications from them. Volume of postings and demand from candidates run in opposite directions here, which is the most useful thing in this dataset for anyone planning where to post.
 
-**Shape of the postings.** 98,814 are full-time (79.8%), 12,117 contract, 9,696 part-time. 15,246 postings allow remote work, 12.3% of the total. Of the 94,440 postings that state an experience level, 41,489 are mid-senior, 36,708 entry level, 9,826 associate, 3,746 director.
+### 6. The skills named most are broad categories, not tools
 
-**Pay.** Only 36,073 postings (29.1%) carry a salary. Where they do, the unit varies: 20,628 yearly, 14,741 hourly, 518 monthly, 177 weekly and 9 biweekly, and 36,058 of the 36,073 are in USD. Comparing raw amounts across those units is meaningless, so the project documents the mix instead of averaging it. Inside the separate salaries table, the USD yearly records that carry a median value (1,601 of them) have a median of 72,800 and an interquartile range of 52,900 to 110,000, and the 4,993 USD hourly records have a median of 20.74 per hour.
+<p align="center">
+  <img src="assets/skills-demand.png" alt="Bar chart of skill categories by posting-skill links: information technology 25,256, sales 21,193, management 20,385, manufacturing 17,728, health care provider 16,675, business development 13,304" width="100%" />
+</p>
 
-**Benefits.** 401(k) is attached to 23,109 postings, medical insurance to 9,560, vision insurance to 9,004, disability insurance to 7,631 and dental insurance to 6,654.
+Across 205,778 posting-skill links, the 35 categories in the lookup are led by Information Technology (25,256, 12.3%), Sales (21,193, 10.3%), Management (20,385, 9.9%) and Manufacturing (17,728, 8.6%). The top eight categories hold 67.8% of all links. Because the lookup is 35 broad categories, this says which fields are being hired for, not which tools.
 
-**Limits.** - 1,717 postings have no `company_id`, and one non-null ID matches no company. Any company-level metric drops 1,718 postings unless it uses a left join, and the documentation says which.
-- 21,097 orphan rows across benefits, job_industries, job_skills and salaries. They are kept in the exceptions layer for review, not deleted.
-- Duplicate checks passed on six keys (`postings.job_id`, `companies.company_id`, `salaries.salary_id`, `skills.skill_abr`, `job_skills(job_id, skill_abr)`, `job_industries(job_id, industry_id)`). That is a statement about those keys only.
-- Salaries mix currencies and pay periods, and the maxima need outlier review.
-- The window is 27 days, so this is a snapshot. No annual or seasonal claims.
-- The source, publisher, download date, version and licence of the dataset are not confirmed. They are marked `TO BE CONFIRMED` in `docs/DATA_PROVENANCE.md` and should be confirmed before the data is cited or reused.
+### 7. Seven in ten postings publish no pay, and the ones that do mix units
 
-## Dashboard
+<p align="center">
+  <img src="assets/pay-coverage.png" alt="Donut chart of salary coverage across 123,849 postings: 36,073 with pay listed, 87,776 with no pay" width="100%" />
+</p>
+
+36,073 postings (29.1%) carry a salary row, and 87,776 carry none. Of the 36,073, 36,058 are in USD and the units vary: 20,616 USD yearly, 14,738 USD hourly, 518 monthly, 177 weekly, 9 biweekly. Adding those together would be meaningless, so the project reports the mix and then reads each unit separately.
+
+<p align="center">
+  <img src="assets/salary-range.png" alt="Range chart of US yearly pay: first quartile 52,900 dollars, median 72,800 dollars, third quartile 110,000 dollars across 1,601 postings" width="100%" />
+</p>
+
+Where a USD yearly range is recorded, the middle half of 1,601 postings sits between **$52,900 and $110,000**, with a median of **$72,800**. The 4,993 USD hourly records have a median of **$20.74** an hour, which annualises to roughly $43,000 at 2,080 hours, about 40% below the yearly median. The two populations are different jobs, and the gap is a reason to report them separately rather than pool them.
+
+### Also worth knowing
+
+- **Employers are fragmented.** The five employers with the most postings are Liberty Healthcare and Rehabilitation Services (1,108), The Job Network (1,003), J. Galt (604), TEKsystems (529) and Lowe's Companies (527). Together that is 3,771 postings, 3.0% of the feed, and 21,635 of the 24,473 companies are in the United States.
+- **Benefits are mostly retirement and health.** 401(k) appears on 23,109 postings, medical insurance on 9,560, vision insurance on 9,004, disability insurance on 7,631 and dental insurance on 6,654. Tuition assistance reaches 2,526 postings and paid paternity leave 1,500.
+
+## The dashboard
 
 <p align="center">
   <a href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/"><img src="Dashboard/Screens/web_overview.png" alt="LinkedIn job market dashboard, live page: postings, views, applications and postings by listing date" width="100%" /></a>
@@ -157,58 +149,85 @@ Every figure below is computed from the postings and lookup files in this reposi
 <p align="center">
   <img src="Dashboard/Screens/web_detail.png" alt="LinkedIn job market dashboard, live page: postings by industry, top employers, skills in demand, pay period mix" width="100%" />
 </p>
-<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+<p align="center"><sub>The published page, with filters for industry, work type, experience level and remote work. The same four dashboards run in the Streamlit portal over SQL Server: Executive Overview, Hiring and Companies, Skills and Salary Intelligence, and Data Quality and Explorer.</sub></p>
 
-## Reproducing the results
+## How it works
 
-The dashboard needs nothing but Python and pandas:
+<p align="center">
+  <img src="docs/ARCHITECTURE.svg" alt="Pipeline diagram: eleven source CSVs, audit notebook, SQL Server raw and staging, core model with exceptions, eleven views, portal and static page" width="100%" />
+</p>
 
-```
-python Scripts/build_dashboard.py --data /path/to/csvs
-```
-
-`--data` points at a folder holding `postings.csv` with the `jobs/`, `mappings/` and `companies/` folders next to it. The script writes `index.html`.
-
-Prerequisites: Microsoft SQL Server (the scripts are written for the `.\SQLEXPRESS` instance), ODBC Driver 17 for SQL Server, and Python 3.10 or newer.
-
-1. Put the full CSVs back into `data/` as described in `data/README.md`.
-2. Run the SQL in order: `sql/01_database_setup.sql`, then `02`, and so on through `15`. Steps 1 to 6 create the database, load the raw tables, clean them, build the core model and validate it. Steps 7 to 14 are the analysis views, and 15 is the final check. The `BULK INSERT` paths in `02_raw_import.sql` point at the original machine, so edit them to wherever the CSVs sit on yours.
-3. Optional: run `notebooks/01_data_quality_and_cleaning.ipynb` to reproduce the audit. It reads from a `data` folder and writes to `SQL_Server_Export/`, both set near the top of the notebook.
-4. Start the portal:
+The notebook audits the eleven files before anything is built: missing values, duplicates, primary and composite keys, every declared relationship, orphan counts, date logic, salary ranges, URL quality and text quality. The SQL scripts then load, cast, key and expose the model, and the portal reads views rather than raw tables.
 
 ```
-cd app
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+source CSVs  ->  raw_load  ->  staging  ->  core (+ exceptions)  ->  analytics views  ->  portal
 ```
 
-The portal connects with a Windows trusted connection to `.\SQLEXPRESS` and `LinkedInAnalyticsDB`; it reads the tables and never writes to them. `launch.bat` does the install and the start in one double-click on Windows. Without a reachable SQL Server the app opens on its connection help screen.
+| Path | What it is |
+|---|---|
+| `index.html` | The live dashboard, one static page with the aggregates embedded |
+| `Scripts/build_dashboard.py` | Rebuilds `index.html` from the full CSVs |
+| `notebooks/01_data_quality_and_cleaning.ipynb` | Audit and cleaning pass over all 11 tables |
+| `sql/01` to `sql/15` | Setup, import, staging, core model, views, analysis, final validation |
+| `app/app.py` | Streamlit portal, 18 pages including the four KPI dashboards |
+| `assets/` | Charts in this README, built from the dashboard aggregates |
+| `docs/` | Data model, dictionary, KPI catalogue, quality findings, methodology, limits |
+| `outputs/` | Three investigation workbooks: quality, salary joins, employee trends |
+| `data/` | Skill and industry lookups, plus 500-row samples of postings and companies |
+
 ```bash
 pip install pandas jupyter
 jupyter notebook notebooks/01_data_quality_and_cleaning.ipynb
 python Scripts/build_dashboard.py --data data
 ```
 
-The full walkthrough, including the data step and the SQL Server load, is in
-[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+The dashboard needs only Python and pandas. `--data` points at a folder holding `postings.csv` with the `jobs/`, `mappings/` and `companies/` folders next to it, and the script writes `index.html`. The SQL path needs SQL Server, ODBC Driver 17 and the scripts run in order from `sql/01` to `sql/15`. The portal starts with `cd app && python -m streamlit run app.py`. The full walkthrough is in [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+### Stack
+
+| Layer | Tool |
+|---|---|
+| Audit and cleaning | Python 3.10+, pandas, Jupyter |
+| Model | SQL Server (T-SQL), layered raw, staging, core, exceptions, views |
+| Portal | Streamlit 1.68, Plotly, SQLAlchemy, pyodbc |
+| Published page | Static HTML with embedded aggregates, GitHub Pages |
+| Charts in this README | matplotlib, dark theme, built from the dashboard aggregates |
+
+## Data quality
+
+| Check | Result |
+|---|---|
+| Duplicate keys | Pass on all six declared keys: `postings.job_id`, `companies.company_id`, `salaries.salary_id`, `skills.skill_abr`, `job_skills(job_id, skill_abr)`, `job_industries(job_id, industry_id)` |
+| Orphan rows | 21,097 kept in the exceptions layer: 7,990 job_skills, 5,845 job_industries, 4,712 salaries, 2,550 benefits |
+| Postings without a company | 1,717 with a null `company_id`, plus 1 non-null ID that matches no company |
+| Salary units | 5 pay periods and several currencies inside one table, described rather than averaged |
+| Coverage | 13 of the 28 calendar days in the window carry postings, which is why no daily trend is claimed |
+| Reconciliation | `sql/15_final_validation.sql` reconciles staging against core plus exceptions |
+| Sample files | 500 postings and 500 companies, 0 duplicate rows, 5,750 missing cells in the postings sample |
+
+Every check, with its method and what it does not cover, is in [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md).
+
+## What this does not claim
+
+- **Provenance is not confirmed.** Source, publisher, official URL, download date, dataset version and licence are all `TO BE CONFIRMED` in [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md). A public Kaggle dataset of the same name holds a comparable 123,849-posting file, but the repository does not name it, so it is not claimed here. Confirm before citing or reusing the data.
+- **This is a 27-day snapshot, not a year.** Nothing here supports annual, seasonal or trend claims about the labour market.
+- **Views and applications are not a hiring funnel.** A posting that drew 0.63 applications per posting in retail and 5.41 in software describes how candidates behaved on this feed, not how many were hired.
+- **Pay numbers cover a minority of postings.** 70.9% list no pay, units are mixed, and the USD yearly figures rest on 1,601 records.
+- **Industry and skill counts are tag counts.** A posting can carry several of each, so they do not sum to the posting total.
+- **The full CSVs are not in the repository.** Only 500-row samples and the lookups ship here; `data/README.md` explains what is missing and where to put it.
 
 ## Documentation
 
-`docs/` holds the full package: the data model with its ERD and join risks, a data dictionary, the pipeline layers, the KPI catalogue with formulas, the dashboard specification, the quality findings, the methodology, and the limitations list. It was written from the project brief before the SQL and app code were available, so a few passages there say a detail "needs review" where `sql/` or `app/` now answers it. The headline figures were re-checked against the data files in this repository.
-
-- [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
-- [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
-- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
-- [`docs/ARCHITECTURE.svg`](docs/ARCHITECTURE.svg) - the pipeline diagram used above.
+- [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) and [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md): the relational model and every column.
+- [`docs/KPI_CATALOG.md`](docs/KPI_CATALOG.md): each KPI with its formula.
+- [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md) and [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md): findings and checks.
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md): how the analysis was built and where it stops.
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md): setup, data, pipeline, SQL load and dashboard rebuild.
 
 ## Credits
 
-Analysis, SQL, notebook and portal by Ibrahim Al-Maadawi, signed D.A. HEMA.
+**Ibrahim Al-Maadawi** (D.A. HEMA), analysis, SQL, notebook and portal.
 
-Run `python scripts/check_repo.py` to re-check the data and the documentation contract in one command.
+[GitHub](https://github.com/almdawyabrahym0-pixel) · [Portfolio](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [Live dashboard](https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/)
 
-<p align="center">
-  <a href="https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-121828?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
-  <a href="https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
-</p>
+<sub>Charts and figures in this README were computed from the aggregates embedded in <code>index.html</code>, which <code>Scripts/build_dashboard.py</code> builds from the full source CSVs, and cross-checked against <code>docs/project_facts.json</code> on 2 January 2027.</sub>
